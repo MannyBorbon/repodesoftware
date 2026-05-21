@@ -1,0 +1,21 @@
+# Backups
+*.zip
+*.tar.gz
+*.rar
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.code-workspace
+
+# Node (por si hay scripts locales)
+node_modules/
+
+# Secrets
+.env
+.env.local
+.env.*
+!.env.example

@@ -1,0 +1,589 @@
+catalog_version: 1
+meta_note: "Catálogo 02–21: mapa mesas+trinidad FS-006; arquetipos 14–20; restaurante FE-006 FS-003 (mayo 2026)."
+items:
+  - id: BE-001
+    title: Sistema de autenticación (plantilla)
+    tags:
+      - domain:auth
+      - stack:nodejs
+      - pattern:jwt
+    canonical_path: ../01-auth-system.md
+    reader_summary: "Plantilla para JWT, OAuth, refresh tokens y middleware de auth en APIs Node/Express o similares. Usar como base antes de inventar flujos de login o sesión."
+    primary_stack: Node.js + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-anclas
+    status: active
+    last_reviewed: "2026-04-28"
+    owner: maintainer
+    aliases:
+      - auth-template
+      - jwt-boilerplate
+
+  - id: FE-001
+    title: Estructura de proyecto Next.js
+    tags:
+      - stack:next
+      - pattern:app-router
+      - domain:structure
+    canonical_path: ../01-nextjs-project-structure.md
+    reader_summary: "Convenciones de carpetas y organización para proyectos Next.js (App Router). Consultar antes de proponer una estructura distinta sin ADR."
+    primary_stack: Next.js 14+
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-anclas
+    status: active
+    last_reviewed: "2026-04-28"
+    owner: maintainer
+    aliases:
+      - nextjs-folders
+      - app-router-layout
+
+  - id: BE-002
+    title: CRUD completo (servicio + validación)
+    tags:
+      - domain:api
+      - pattern:crud
+      - stack:nodejs
+    canonical_path: ../02-crud-completo.md
+    reader_summary: "Patrón de CRUD con capas de servicio, validación y controlador. Aplicable cuando el recurso sigue un modelo REST estándar en backend TypeScript."
+    primary_stack: Node.js + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-anclas
+    status: active
+    last_reviewed: "2026-04-28"
+    owner: maintainer
+    aliases:
+      - crud-service
+      - rest-resource
+
+  - id: BE-003
+    title: Autenticación completa (flujo)
+    tags:
+      - domain:auth
+      - pattern:session
+      - risk:pii
+    canonical_path: ../03-auth-completo.md
+    reader_summary: "Flujo de autenticación más amplio que la plantilla mínima; revisar implicaciones de cookies, CSRF y almacenamiento de sesión antes de implementar."
+    primary_stack: Node.js + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-be-errors
+    status: active
+    last_reviewed: "2026-04-28"
+    owner: maintainer
+    aliases:
+      - full-auth-flow
+
+  - id: FE-002
+    title: Layout de dashboard (UI)
+    tags:
+      - stack:react
+      - domain:dashboard
+      - pattern:layout
+    canonical_path: ../04-dashboard-layout.md
+    reader_summary: "Estructura de layout para dashboards con navegación lateral, header y área de contenido. Alinear con sistema de diseño y a11y de foco."
+    primary_stack: React + Tailwind
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-a11y
+    status: active
+    last_reviewed: "2026-04-28"
+    owner: maintainer
+    aliases:
+      - admin-shell
+      - dashboard-shell
+
+  - id: FE-003
+    title: Componentes UI reutilizables
+    tags:
+      - stack:react
+      - domain:ui
+      - a11y:keyboard
+    canonical_path: ../05-ui-components.md
+    reader_summary: "Set de componentes UI (botones, tablas, modales, formularios) con buenas prácticas de accesibilidad y composición en React."
+    primary_stack: React + Tailwind
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-a11y
+    status: active
+    last_reviewed: "2026-04-28"
+    owner: maintainer
+    aliases:
+      - ui-kit-lite
+      - form-patterns
+
+  - id: FS-001
+    title: Starter SaaS (full stack)
+    tags:
+      - pattern:saas
+      - stack:next
+      - domain:billing
+    canonical_path: ../06-saas-starter.md
+    reader_summary: "Arranque de proyecto tipo SaaS con piezas comunes (auth, billing placeholder, layout). Revisar dependencias y riesgo de datos antes de producción."
+    primary_stack: Next.js + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-transacciones
+    status: active
+    last_reviewed: "2026-04-28"
+    owner: maintainer
+    aliases:
+      - saas-boilerplate
+
+  - id: FE-004
+    title: UI inspirada en galerías (marketing)
+    tags:
+      - domain:marketing
+      - pattern:hero
+      - stack:react
+    canonical_path: ../11-galleries-inspired-ui-elements.md
+    reader_summary: "Patrones visuales tipo galería (hero, bento, marquee) con foco en evidencia y accesibilidad. Combinar con volúmenes de diseño del repo cuando aplique."
+    primary_stack: React + Tailwind
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-diagramas
+    status: active
+    last_reviewed: "2026-04-28"
+    owner: maintainer
+    aliases:
+      - landing-patterns
+      - awwwards-style
+
+  - id: BE-010
+    title: Rate limiting en route handlers Next.js (App Router)
+    tags:
+      - stack:next
+      - domain:api
+      - pattern:rate-limit
+    canonical_path: chapters/be-010-rate-limit-next-app-router.md
+    reader_summary: "Patrón para limitar solicitudes en route handlers públicos de Next.js App Router con respuesta 429 y cabecera Retry-After. Complementa plantillas CRUD cuando la superficie es abusable."
+    primary_stack: Next.js 14+ + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-be-errors
+    requires:
+      - BE-002
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - rate-limit-next
+      - throttle-429
+
+  - id: FE-010
+    title: Foco visible y teclado en formularios (React)
+    tags:
+      - stack:react
+      - a11y:keyboard
+      - pattern:form
+    canonical_path: chapters/fe-010-focus-visible-forms.md
+    reader_summary: "Guía corta para foco visible con :focus-visible, orden de tabulación y errores anunciados en formularios React. Encaja con plantillas de componentes UI existentes."
+    primary_stack: React + Tailwind
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-a11y
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - focus-visible-forms
+      - keyboard-forms
+
+  - id: FS-010
+    title: Flujo feliz cliente → route handler → JSON (Next.js)
+    tags:
+      - stack:next
+      - pattern:fullstack
+      - domain:api
+    canonical_path: chapters/fs-010-client-api-happy-path.md
+    reader_summary: "Recorrido extremo a extremo mínimo en Next.js: componente cliente que llama a route handler con validación y respuestas HTTP explícitas. Base antes de persistencia real."
+    primary_stack: Next.js 14+ + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-validacion
+    requires:
+      - BE-002
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - client-to-api
+      - happy-path-next
+
+  - id: BE-011
+    title: Pagos y webhooks — checklist de seguridad (PSP)
+    tags:
+      - domain:payments
+      - pattern:webhook
+      - risk:fraud
+    canonical_path: chapters/be-011-payments-webhooks-checklist.md
+    reader_summary: "Checklist antes de implementar webhooks o confirmación de pago: firma, idempotencia, rate limit en superficie pública y logging sin secretos."
+    primary_stack: Node.js + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-be-errors
+    requires:
+      - BE-001
+      - BE-010
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - stripe-webhook-checklist
+      - payment-webhook
+
+  - id: FE-011
+    title: Auth en UI — límites de sesión, cookies y CSRF (React / Next)
+    tags:
+      - domain:auth
+      - stack:react
+      - risk:pii
+    canonical_path: chapters/fe-011-auth-session-ui-boundaries.md
+    reader_summary: "Decisiones de UI para login y sesión: cookies HttpOnly vs almacenamiento cliente, CSRF en mutaciones con cookie, complemento de FE-010 y BE-003."
+    primary_stack: React 18 + Next.js 14+
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-pii
+    requires:
+      - BE-003
+      - FE-010
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - auth-ui-cookies
+      - session-ui-csrf
+
+  - id: BE-004
+    title: Bloques e-commerce — catálogo, carrito, pedidos y Stripe
+    tags:
+      - domain:ecommerce
+      - pattern:checkout
+      - stack:next
+    canonical_path: ../02-ecommerce-blocks.md
+    reader_summary: "Modelo Prisma para productos, carrito, pedidos y líneas; servicio de checkout con inventario en transacción; puntero a Stripe y checklist BE-011 antes de producción."
+    primary_stack: Next.js 14+ + Prisma + PostgreSQL
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-anclas
+    requires:
+      - BE-002
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - shop-cart-orders
+      - ecommerce-prisma
+
+  - id: BE-005
+    title: CRUD API REST — Express + capas + Zod
+    tags:
+      - domain:api
+      - pattern:crud
+      - stack:express
+    canonical_path: ../03-crud-api.md
+    reader_summary: "Router, controller, service y esquemas Zod para API REST en Express; complementa 02-crud-completo (Next) cuando el backend es Node/Express separado."
+    primary_stack: Node.js + Express + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-anclas
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - express-crud
+      - rest-layers
+
+  - id: FE-005
+    title: Pantallas móviles base — Expo Router y formularios
+    tags:
+      - stack:expo
+      - domain:mobile
+      - pattern:navigation
+    canonical_path: ../05-mobile-screens.md
+    reader_summary: "Layouts Expo Router, login accesible, lista con refresh y detalle por id; enlaces a patrones móviles del repo y a11y alineada con FE-010."
+    primary_stack: React Native + Expo SDK
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-a11y
+    requires:
+      - FE-010
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - expo-screens
+      - rn-login-list
+
+  - id: BE-006
+    title: Integración Stripe — Checkout, webhook e idempotencia
+    tags:
+      - domain:payments
+      - pattern:webhook
+      - stack:next
+    canonical_path: ../06-payment-integration.md
+    reader_summary: "Cliente Stripe servidor, sesión de checkout, webhook con cuerpo crudo y firma, tabla de eventos procesados; enlaces obligatorios a BE-011 y e-commerce."
+    primary_stack: Next.js 14+ + TypeScript + Stripe API
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-be-errors
+    requires:
+      - BE-001
+      - BE-011
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - stripe-webhook-template
+      - stripe-checkout-next
+
+  - id: BE-007
+    title: Subida de archivos — presign S3, políticas y metadatos
+    tags:
+      - pattern:upload
+      - domain:storage
+      - risk:malware
+    canonical_path: ../07-file-upload.md
+    reader_summary: "Validación de MIME y tamaño, URLs firmadas PUT hacia S3, modelo Asset en Prisma y upload desde cliente; sin pasar secretos al browser."
+    primary_stack: Next.js + AWS S3 + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-be-errors
+    requires:
+      - BE-002
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - presigned-s3
+      - file-upload-next
+
+  - id: BE-008
+    title: Email transaccional — Resend y formulario de contacto
+    tags:
+      - domain:email
+      - pattern:outbox
+      - stack:next
+    canonical_path: ../08-email-notifications.md
+    reader_summary: "Cliente Resend en servidor, escape HTML, formulario público con validación y puntero a rate limit; mención de cola outbox para volumen alto."
+    primary_stack: Next.js + Resend + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-validacion
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - resend-transactional
+      - contact-api-email
+
+  - id: BE-009
+    title: Esquemas de base de datos — ecommerce, blog y SaaS
+    tags:
+      - domain:data
+      - pattern:prisma
+      - stack:postgresql
+    canonical_path: ../09-database-schemas.md
+    reader_summary: "Recetas Prisma para blog/CMS, memberships multi-tenant y punteros a e-commerce y SaaS starter; índices y unicidad por organización."
+    primary_stack: Prisma + PostgreSQL
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-anclas
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - prisma-recipes
+      - schema-starters
+
+  - id: FS-002
+    title: Project starters — órdenes de lectura Next, tienda y Expo
+    tags:
+      - pattern:onboarding
+      - domain:structure
+      - stack:next
+    canonical_path: ../10-project-starters.md
+    reader_summary: "Guía de arranque: combinaciones de plantillas para SaaS, e-commerce, Expo y marketing estático, con comandos create-next-app y create-expo-app de ejemplo."
+    primary_stack: Next.js + Expo + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-objetivo
+    requires:
+      - FS-001
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - starter-reading-order
+      - bootstrap-templates
+
+  - id: FE-006
+    title: UI/UX premium — web y app de restaurante (menú, pedido, reserva)
+    tags:
+      - domain:restaurant
+      - pattern:menu-ui
+      - a11y:wcag
+    canonical_path: ../12-restaurant-ui-ux-premium.md
+    reader_summary: "Diseño de alto nivel para hostelería: tipografía display+body, tarjetas de plato, wizard de reserva, estados cerrado y agotado, alérgenos accesibles, motion sutil y SEO local; enlaza a volúmenes de diseño y FE-010."
+    primary_stack: Next.js 14+ + Tailwind CSS + React 18
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-a11y
+    requires:
+      - FE-004
+      - FE-010
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - restaurant-ui-premium
+      - menu-ux-reservations
+
+  - id: FS-003
+    title: Plataforma restaurante — Prisma, menú, pedidos y reservas
+    tags:
+      - domain:restaurant
+      - pattern:reservations
+      - stack:prisma
+    canonical_path: ../13-restaurant-menu-order-reservation-platform.md
+    reader_summary: "Modelo Prisma para location, menú, modificadores, pedidos con estados de cocina, reservas con slots y cancelación por token; endpoints REST sugeridos, reglas anti-overbooking y enlaces a Stripe BE-011."
+    primary_stack: Next.js + Prisma + PostgreSQL + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-transacciones
+    requires:
+      - BE-002
+      - BE-004
+      - FE-006
+    status: active
+    last_reviewed: "2026-04-30"
+    owner: maintainer
+    aliases:
+      - restaurant-backend
+      - table-booking-schema
+
+  - id: FS-004
+    title: Hub arquetipos — plataformas a escala y mapa de lectura
+    tags:
+      - domain:platform
+      - pattern:onboarding
+      - stack:next
+    canonical_path: ../14-archetype-platforms-hub.md
+    reader_summary: "Índice maestro: ejemplos de mercado a arquetipo social, marketplace, búsqueda, retail, C2C e inmobiliario; tabla de lecturas cruzadas con BE/FE/FS existentes y aviso de no afiliación a marcas."
+    primary_stack: Next.js + TypeScript (referencia)
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-objetivo
+    requires:
+      - FS-002
+    status: active
+    last_reviewed: "2026-05-01"
+    owner: maintainer
+    aliases:
+      - platform-archetypes-hub
+      - bigtech-patterns-map
+
+  - id: BE-012
+    title: Grafo social, feed y moderación (referencia redes / microblog)
+    tags:
+      - domain:social
+      - pattern:feed
+      - risk:ugc
+    canonical_path: ../15-archetype-social-graph-feed-moderation.md
+    reader_summary: "Prisma para follow, block, post, media, reacciones, comentarios y reportes; APIs REST, fan-out vs pull, cursores, cola de moderación, abuso y enlaces a BE-010 y FE-010."
+    primary_stack: Next.js + Prisma + PostgreSQL
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-be-errors
+    requires:
+      - BE-001
+      - BE-002
+      - BE-010
+    status: active
+    last_reviewed: "2026-05-01"
+    owner: maintainer
+    aliases:
+      - social-graph-feed
+      - moderation-queue
+
+  - id: BE-013
+    title: Marketplace bilateral y trilateral con ubicación y pagos
+    tags:
+      - domain:marketplace
+      - pattern:dispatch
+      - risk:pii
+    canonical_path: ../16-archetype-two-sided-three-sided-marketplace.md
+    reader_summary: "Estados de viaje/entrega, matching geográfico, Prisma conceptual, pagos con captura y disputas, privacidad GPS y APIs; enlaces a BE-004, BE-006, BE-011 y FS-003 para delivery con restaurante."
+    primary_stack: Node.js + Prisma + PostgreSQL + Stripe
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-transacciones
+    requires:
+      - BE-004
+      - BE-006
+      - BE-011
+      - BE-010
+    status: active
+    last_reviewed: "2026-05-01"
+    owner: maintainer
+    aliases:
+      - rideshare-delivery-pattern
+      - two-sided-marketplace
+
+  - id: FE-007
+    title: Portal búsqueda y descubrimiento con índice externo
+    tags:
+      - domain:search
+      - pattern:facets
+      - stack:react
+    canonical_path: ../17-archetype-search-discovery-portal.md
+    reader_summary: "UX de query debounced, facets con URL, cero resultados, indexación batch o CDC hacia OpenSearch o Meilisearch, API proxy sin keys en cliente, analytics sin PII y checklist riesgo anuncios."
+    primary_stack: Next.js 14+ + React + TypeScript
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-paginacion-cache
+    requires:
+      - FE-001
+      - BE-002
+      - BE-010
+    status: active
+    last_reviewed: "2026-05-01"
+    owner: maintainer
+    aliases:
+      - search-portal-ux
+      - external-search-index
+
+  - id: BE-014
+    title: Retail catálogo SKU, reseñas verificadas y fulfillment
+    tags:
+      - domain:retail
+      - pattern:inventory
+      - risk:fraud
+    canonical_path: ../18-archetype-retail-catalog-reviews-fulfillment.md
+    reader_summary: "SPU/SKU con variantes JSON, reservas de inventario, carrito, reseñas post-entrega, pipeline envío y devoluciones con enlaces a BE-004, BE-006 y plantilla búsqueda 17."
+    primary_stack: Next.js + Prisma + PostgreSQL
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-transacciones
+    requires:
+      - BE-004
+      - BE-009
+      - BE-006
+    status: active
+    last_reviewed: "2026-05-01"
+    owner: maintainer
+    aliases:
+      - sku-catalog-fulfillment
+      - retail-reviews
+
+  - id: BE-015
+    title: Marketplace C2C regional — reputación, ofertas y disputas
+    tags:
+      - domain:marketplace
+      - pattern:c2c
+      - risk:fraud
+    canonical_path: ../19-archetype-regional-c2c-reputation-shipping.md
+    reader_summary: "Listings con preguntas públicas, ofertas con caducidad, reputación bidireccional, envío integrador o directo, disputas y escrow conceptual enlazando BE-004, BE-008 y BE-010."
+    primary_stack: Next.js + Prisma + PostgreSQL
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-be-errors
+    requires:
+      - BE-004
+      - BE-008
+      - BE-010
+    status: active
+    last_reviewed: "2026-05-01"
+    owner: maintainer
+    aliases:
+      - c2c-reputation-shipping
+      - classifieds-marketplace
+
+  - id: FS-005
+    title: Bienes raíces y terrenos — listados, mapas y compliance UX
+    tags:
+      - domain:real-estate
+      - pattern:listings
+      - risk:pii
+    canonical_path: ../20-real-estate-listings-parcels-legal-ux.md
+    reader_summary: "Entidades Listing, LandParcel, Agent, Inquiry y visitas; mapas pin/polígono, facetas con 17, disclaimers legales fuertes, PII y leads con BE-010, BE-007 y BE-008."
+    primary_stack: Next.js + Prisma + PostgreSQL + Maps API
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-pii
+    requires:
+      - BE-002
+      - BE-007
+      - BE-008
+      - FE-011
+      - FE-007
+    status: active
+    last_reviewed: "2026-05-01"
+    owner: maintainer
+    aliases:
+      - real-estate-listings
+      - land-parcel-platform
+
+  - id: FS-006
+    title: Mapa de mesas 2D, reglas por grupo y trinidad POS/tiempo/manual
+    tags:
+      - domain:restaurant
+      - pattern:floor-map
+      - risk:pii
+    canonical_path: ../21-restaurant-floor-map-reservations-trinity.md
+    reader_summary: "Floor plan por zonas, reglas duración+buffer por tamaño de grupo, mesas unificables, consulta anti-solape, estados operativos con limpieza amarilla y liberación por cron, webhook POS idempotente o manual; enlaces FS-003 y BE-010/011."
+    primary_stack: Next.js + Prisma + PostgreSQL + SVG
+    verification_pointer: schemas/CHAPTER-DOD-CHECKLIST.md#dod-transacciones
+    requires:
+      - FS-003
+      - FE-006
+      - BE-010
+      - BE-011
+    status: active
+    last_reviewed: "2026-05-01"
+    owner: maintainer
+    aliases:
+      - table-map-reservations
+      - pos-table-release

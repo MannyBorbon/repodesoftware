@@ -1,0 +1,5 @@
+source: "internal|external-url"
+chapter_id: "BE-040"
+why_snippet: "Bloque literal >40 líneas o reutilizado en 2+ capítulos"
+license: "MIT|Apache-2.0|repo-internal|N/A"
+attribution: "URL si external"

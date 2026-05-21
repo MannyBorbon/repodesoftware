@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://local/alexandria/index.meta.schema.json",
+  "title": "Alexandria index.meta.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["catalog_version", "items"],
+  "properties": {
+    "catalog_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Incrementar solo ante cambio incompatible del shape del catálogo."
+    },
+    "meta_note": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/catalogItem" }
+    }
+  },
+  "definitions": {
+    "catalogItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "tags",
+        "canonical_path",
+        "reader_summary",
+        "primary_stack",
+        "verification_pointer",
+        "status",
+        "last_reviewed"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(FE|BE|FS)-[0-9]{3}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9:._-]{3,64}$"
+          }
+        },
+        "canonical_path": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Ruta relativa desde alexandria/ hacia el doc canónico."
+        },
+        "reader_summary": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 1200
+        },
+        "primary_stack": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "verification_pointer": {
+          "type": "string",
+          "pattern": ".+#.+",
+          "description": "Ruta relativa o bajo alexandria/ + fragmento #ancla"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(FE|BE|FS)-[0-9]{3}$"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "deprecated"]
+        },
+        "superseded_by": {
+          "type": "string",
+          "pattern": "^(FE|BE|FS)-[0-9]{3}$"
+        },
+        "last_reviewed": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "owner": {
+          "type": "string",
+          "enum": ["community", "maintainer"]
+        },
+        "tested_with": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "reader_summary_en": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 1200
+        },
+        "canonical_snapshot": {
+          "type": ["string", "null"],
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "aliases": {
+          "type": "array",
+          "maxItems": 16,
+          "items": { "type": "string", "minLength": 2, "maxLength": 80 }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "deprecated" } } },
+          "then": { "required": ["superseded_by"] }
+        }
+      ]
+    }
+  }
+}
